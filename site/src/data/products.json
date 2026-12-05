@@ -5,22 +5,22 @@
   "collection": "formal",
   "name": "Champagne tilla lehenga",
   "description": "Gold tilla embroidery on a full lehenga, with a scalloped net dupatta.",
-  "price": 345
+  "price": 395
  },
  {
-  "slug": "emerald-brocade-lehenga",
+  "slug": "emerald-brocade-lehenga-with-choli",
   "src": "036",
   "collection": "formal",
-  "name": "Emerald brocade lehenga",
-  "description": "Floral brocade skirt paired with a rose jacquard crop blouse and green dupatta.",
+  "name": "Emerald brocade lehenga with choli",
+  "description": "Floral brocade lehenga with a rose jacquard choli and green dupatta.",
   "price": 285
  },
  {
   "slug": "ivory-jamawar-open-coat",
   "src": "049",
   "collection": "formal",
-  "name": "Ivory jamawar open coat",
-  "description": "Long ivory coat with a wide gold jamawar border, worn over a plain slip.",
+  "name": "Ivory & gold open coat",
+  "description": "Long ivory coat with a wide gold woven border, worn over a plain slip.",
   "price": 265
  },
  {
@@ -116,11 +116,11 @@
   "price": 210
  },
  {
-  "slug": "mint-sharara-set",
+  "slug": "mint-shirt-with-printed-lehenga",
   "src": "081",
   "collection": "semi",
-  "name": "Mint sharara set",
-  "description": "Mint silk shirt over a printed sharara, with a gold-edged dupatta.",
+  "name": "Mint shirt with printed lehenga",
+  "description": "Mint raw-silk short shirt with a gold-edged dupatta, over a printed lehenga.",
   "price": 185
  },
  {
@@ -223,7 +223,7 @@
   "slug": "lilac-scallop-hem-kurta",
   "src": "063",
   "collection": "semi",
-  "name": "Lilac scallop-hem kurta",
+  "name": "Lilac scallop-hem shirt",
   "description": "Lilac kurta with a scalloped hem and trousers.",
   "price": 135
  },
@@ -233,7 +233,7 @@
   "collection": "everyday",
   "name": "Plum print long jacket set",
   "description": "Printed plum long jacket over an ivory slip and trousers.",
-  "price": 125
+  "price": 95
  },
  {
   "slug": "indigo-printed-three-piece",
@@ -241,7 +241,7 @@
   "collection": "everyday",
   "name": "Indigo printed three-piece",
   "description": "Indigo floral print with an embroidered neckline and printed dupatta.",
-  "price": 115
+  "price": 85
  },
  {
   "slug": "ochre-paisley-set",
@@ -249,15 +249,15 @@
   "collection": "everyday",
   "name": "Ochre paisley set",
   "description": "Ochre printed shirt with a silk paisley dupatta.",
-  "price": 115
+  "price": 85
  },
  {
   "slug": "teal-embroidered-kurta-set",
   "src": "089",
   "collection": "everyday",
-  "name": "Teal embroidered kurta set",
+  "name": "Teal embroidered shirt set",
   "description": "Teal kurta with an embroidered yoke and dupatta.",
-  "price": 115
+  "price": 89
  },
  {
   "slug": "ivory-garden-print-set",
@@ -265,7 +265,7 @@
   "collection": "everyday",
   "name": "Ivory garden print set",
   "description": "Ivory floral shirt and matching trousers.",
-  "price": 110
+  "price": 79
  },
  {
   "slug": "dove-grey-straight-set",
@@ -273,7 +273,7 @@
   "collection": "everyday",
   "name": "Dove grey straight set",
   "description": "Dove grey shirt with lilac embroidery and straight trousers.",
-  "price": 110
+  "price": 79
  },
  {
   "slug": "mustard-printed-three-piece",
@@ -281,7 +281,7 @@
   "collection": "everyday",
   "name": "Mustard printed three-piece",
   "description": "Mustard floral print with a printed dupatta.",
-  "price": 105
+  "price": 75
  },
  {
   "slug": "black-floral-long-shirt",
@@ -289,23 +289,23 @@
   "collection": "everyday",
   "name": "Black floral long shirt",
   "description": "Black long shirt with a dense floral print.",
-  "price": 99
+  "price": 69
  },
  {
-  "slug": "pistachio-floral-co-ord",
+  "slug": "pistachio-floral-two-piece",
   "src": "073",
   "collection": "everyday",
-  "name": "Pistachio floral co-ord",
+  "name": "Pistachio floral two-piece",
   "description": "Pistachio shirt and trousers with floral embroidery.",
-  "price": 95
+  "price": 69
  },
  {
-  "slug": "coral-landscape-kurta",
+  "slug": "coral-printed-shirt-and-trousers",
   "src": "076",
   "collection": "everyday",
-  "name": "Coral landscape kurta",
-  "description": "Coral kurta with a painted landscape print.",
-  "price": 89
+  "name": "Coral printed shirt & trousers",
+  "description": "Coral shirt with a painted floral print, with matching trousers.",
+  "price": 65
  },
  {
   "slug": "teal-silk-button-down-set",
@@ -319,10 +319,10 @@
   ]
  },
  {
-  "slug": "cream-chikan-tulip-set",
+  "slug": "cream-chikankari-tulip-set",
   "src": "fb_011",
   "collection": "semi",
-  "name": "Cream chikan tulip set",
+  "name": "Cream chikankari tulip set",
   "description": "Cream shirt with tonal chikankari and a tulip shalwar with buttoned cuffs.",
   "price": 155
  },
@@ -351,7 +351,7 @@
   "collection": "everyday",
   "name": "Rust print three-piece",
   "description": "Multicolour printed shirt with an embroidered neckline, trousers and a printed dupatta.",
-  "price": 110
+  "price": 79
  },
  {
   "slug": "sand-embroidered-shalwar-set",
@@ -359,14 +359,14 @@
   "collection": "everyday",
   "name": "Sand embroidered shalwar set",
   "description": "Sand shirt with an embroidered neckline and a matching shalwar.",
-  "price": 99
+  "price": 69
  },
  {
   "slug": "rose-print-long-kurta",
   "src": "fb_025",
   "collection": "everyday",
-  "name": "Rose print long kurta",
+  "name": "Rose print long shirt",
   "description": "Long printed kurta in rose and charcoal, with ivory trousers.",
-  "price": 105
+  "price": 75
  }
 ]

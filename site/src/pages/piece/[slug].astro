@@ -10,6 +10,7 @@ export function getStaticPaths() {
 const { p } = Astro.props as { p: (typeof products)[number] };
 const coll = COLLECTIONS.find((c) => c.id === p.collection)!;
 const shots = [p.slug, ...((p as any).gallery ?? []).map((_: string, k: number) => `${p.slug}-g${k + 1}`)];
+const d = p as typeof p & { pieces?: string; fabric?: string; stitching?: string; size?: string };
 const more = products.filter((x) => x.collection === p.collection && x.slug !== p.slug).slice(0, 4);
 const ask = `Hi NG Couture! I'm interested in the ${p.name} ($${p.price}). Is it available in my size?`;
 ---
@@ -33,8 +34,13 @@ const ask = `Hi NG Couture! I'm interested in the ${p.name} ($${p.price}). Is it
         <a class="btn btn-ghost" href={SITE.instagramDm} target="_blank" rel="noopener">Message on Instagram</a>
       </div>
       <dl>
-        <div><dt>Collection</dt><dd>{coll.label}</dd></div>
-        <div><dt>Sizes</dt><dd>Ask us. Many pieces can be made to your measurements.</dd></div>
+        {/* Filled per piece from products.json once the owner confirms them; rows hide when empty. */}
+        {d.pieces && <div><dt>Pieces</dt><dd>{d.pieces}</dd></div>}
+        {d.fabric && <div><dt>Fabric</dt><dd>{d.fabric}</dd></div>}
+        {d.stitching && <div><dt>Stitching</dt><dd>{d.stitching}</dd></div>}
+        {d.size && <div><dt>Size</dt><dd>{d.size}</dd></div>}
+        {!d.fabric && <div><dt>Fabric & size</dt><dd>We'll confirm on WhatsApp, with extra photos or a video</dd></div>}
+        <div><dt>Made to order</dt><dd>Sold out in your size? Many pieces can be made again</dd></div>
         <div><dt>Pickup</dt><dd>{SITE.city}, by appointment or at our next exhibition</dd></div>
       </dl>
     </div>

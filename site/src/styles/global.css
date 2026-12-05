@@ -265,3 +265,20 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.0
   .piece-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0; margin: 0 calc(var(--gutter) * -1); scrollbar-width: none; }
   .piece-gallery .piece-media { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
 }
+
+/* How to order */
+.howto { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(48px, 6vw, 80px) 0; }
+.howto ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); counter-reset: step; }
+.howto li { counter-increment: step; display: grid; gap: 8px; }
+.howto li b::before { content: counter(step) '  '; color: var(--zari); }
+.howto b { font-family: var(--display); font-weight: 400; font-size: 24px; }
+.howto span { color: var(--stone); font-size: 15px; }
+@media (max-width: 760px) { .howto ol { grid-template-columns: 1fr; } }
+
+/* Exhibitions: upcoming first */
+.ex-upcoming { background: var(--studio); padding: 28px 30px; margin-bottom: 40px; }
+.ex-upcoming .eyebrow { margin-bottom: 8px; }
+.ex-upcoming-title { font-family: var(--display); font-size: 30px; margin: 0 0 8px; }
+.ex-upcoming p:last-child { margin: 0; color: var(--stone); font-size: 15px; }
+.ex-upcoming a { color: var(--kohl); text-underline-offset: 4px; }
+.ex-past-label { margin-bottom: 10px; }

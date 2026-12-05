@@ -46,11 +46,11 @@ def lineup(W, H, figures, x0, x1, floor, tall, glow_on=True):
 
 # Desktop: figures only, on a plain vertical gradient that the page reproduces in CSS,
 # so the text column beside it reads as the same seamless backdrop.
-wide = lineup(1500, 1200, [('066', .95), ('029', 1.0), ('036', .97), ('081', .93)],
+wide = lineup(1500, 1200, [('045', .93), ('fb_007', 1.0), ('030', .98), ('fb_008', .95)],
               x0=40, x1=1460, floor=.95, tall=.80, glow_on=False)
 wide.save(os.path.join(OUT, 'hero-wide.webp'), 'WEBP', quality=84, method=6)
-tall = lineup(1080, 1350, [('036', .95), ('029', 1.0), ('081', .95)], x0=20, x1=1060, floor=.96, tall=.86)
+tall = lineup(1080, 1350, [('030', .95), ('fb_007', 1.0), ('fb_008', .93)], x0=20, x1=1060, floor=.96, tall=.86)
 tall.save(os.path.join(OUT, 'hero-tall.webp'), 'WEBP', quality=84, method=6)
-og = lineup(1200, 630, [('066', .95), ('029', 1.0), ('036', .95)], x0=260, x1=940, floor=.95, tall=.84)
+og = lineup(1200, 630, [('030', .95), ('fb_007', 1.0), ('fb_008', .93)], x0=260, x1=940, floor=.95, tall=.84)
 og.save(os.path.join(OUT, 'og.jpg'), 'JPEG', quality=86)
 print('hero ok')

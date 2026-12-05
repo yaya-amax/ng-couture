@@ -5,11 +5,12 @@ import { COLLECTIONS, EXHIBITIONS, REVIEWS, SITE, img, url, waLink } from '../da
 
 const bySlug = (s: string) => products.find((p) => p.slug === s)!;
 // What hangs on the rail: a mix across collections, strongest pieces first.
-const RAIL = ['orchid-ombre-sharara-set', 'garnet-and-gold-brocade-coat', 'mint-sharara-set', 'indigo-printed-three-piece',
-  'lilac-pearl-maxi', 'olive-gharara-set', 'midnight-threadwork-maxi', 'pistachio-floral-co-ord', 'gold-leaf-brocade-coat', 'seafoam-embroidered-set'];
+// The shaadi-season edit: mehndi, nikkah and valima pieces for winter weddings.
+const RAIL = ['marigold-gota-sharara-set', 'garnet-and-gold-brocade-coat', 'champagne-tilla-lehenga', 'orchid-ombre-sharara-set',
+  'gold-leaf-brocade-coat', 'emerald-brocade-lehenga-with-choli', 'midnight-threadwork-maxi', 'crimson-sequin-long-kurta', 'lilac-pearl-maxi', 'olive-gharara-set'];
 const rail = RAIL.map(bySlug);
-const TILE: Record<string, string> = { formal: 'emerald-brocade-lehenga', semi: 'mint-and-lavender-ombre-set', everyday: 'plum-print-long-jacket-set' };
-const mto = bySlug('marigold-gota-sharara-set');
+const TILE: Record<string, string> = { formal: 'garnet-and-gold-brocade-coat', semi: 'teal-silk-button-down-set', everyday: 'rust-print-three-piece' };
+const mto = bySlug('lilac-pearl-maxi');
 ---
 <Base overHero>
   <section class="hero" aria-labelledby="hero-title">
@@ -24,7 +25,7 @@ const mto = bySlug('marigold-gota-sharara-set');
     </div>
     <picture>
       <source media="(max-width: 760px)" srcset={url('img/hero-tall.webp')} />
-      <img src={url('img/hero-wide.webp')} alt="Four NG Couture outfits: an olive gharara set, champagne tilla lehenga, emerald brocade lehenga and mint sharara set"
+      <img src={url('img/hero-wide.webp')} alt="Four pieces from the NG Couture rail on mannequins: an orchid ombré sharara set, marigold gota sharara set, garnet and gold brocade coat and teal silk button-down set"
         width="1500" height="1200" fetchpriority="high" />
     </picture>
   </section>
@@ -56,8 +57,8 @@ const mto = bySlug('marigold-gota-sharara-set');
   <section class="rail-section" aria-labelledby="rail-title">
     <div class="wrap section-head" data-reveal>
       <div>
-        <p class="eyebrow">New in</p>
-        <h2 id="rail-title">On the rail this week</h2>
+        <p class="eyebrow">Winter weddings</p>
+        <h2 id="rail-title">The shaadi season edit</h2>
       </div>
       <div class="rail-controls">
         <button type="button" data-rail="-1" aria-label="Scroll back">←</button>
@@ -83,6 +84,17 @@ const mto = bySlug('marigold-gota-sharara-set');
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="howto" aria-labelledby="howto-title">
+    <div class="wrap">
+      <h2 id="howto-title" class="eyebrow">How to order</h2>
+      <ol>
+        <li data-reveal><b>Choose your piece</b><span>Tap “Ask about this piece” and we'll get your message with its name and price.</span></li>
+        <li data-reveal data-reveal-delay="1"><b>Confirm size and details</b><span>We reply on WhatsApp with fabric, size and extra photos or a video.</span></li>
+        <li data-reveal data-reveal-delay="2"><b>Collect your outfit</b><span>Pick it up in Houston or at our next exhibition.</span></li>
+      </ol>
     </div>
   </section>
 
@@ -114,6 +126,12 @@ const mto = bySlug('marigold-gota-sharara-set');
         <p class="lede">We bring the full rail to exhibitions across Houston and Sugar Land, so you can feel the fabric and try pieces on.</p>
       </div>
       <div data-reveal data-reveal-delay="1">
+        <div class="ex-upcoming">
+          <p class="eyebrow">Next exhibition</p>
+          <p class="ex-upcoming-title">Date announced soon</p>
+          <p>We post new dates on <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> first. <a href={waLink('Hi NG Couture! Please send me the date of your next exhibition.')} target="_blank" rel="noopener">Ask us on WhatsApp</a> to get a reminder.</p>
+        </div>
+        <p class="eyebrow ex-past-label">Past exhibitions</p>
         <ul class="ex-list">
           {EXHIBITIONS.map((e) => (
             <li>
@@ -125,7 +143,6 @@ const mto = bySlug('marigold-gota-sharara-set');
             </li>
           ))}
         </ul>
-        <p class="ex-next">The next date goes up on <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> first, or <a href={waLink('Hi NG Couture! Please let me know about your next exhibition.')} target="_blank" rel="noopener">ask us on WhatsApp</a> for a reminder.</p>
       </div>
     </div>
   </section>
