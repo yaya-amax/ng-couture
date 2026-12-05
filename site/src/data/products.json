@@ -40,7 +40,7 @@
   "price": 275
  },
  {
-  "slug": "orchid-ombr-sharara-set",
+  "slug": "orchid-ombre-sharara-set",
   "src": "045",
   "collection": "formal",
   "name": "Orchid ombré sharara set",
@@ -56,12 +56,16 @@
   "price": 240
  },
  {
-  "slug": "marigold-gota-kurta",
-  "src": "004",
+  "slug": "marigold-gota-sharara-set",
+  "src": "fb_007",
   "collection": "formal",
-  "name": "Marigold gota kurta",
-  "description": "Saffron kurta covered in gota-patti florals.",
-  "price": 245
+  "name": "Marigold gota sharara set",
+  "description": "Saffron shirt covered in gota-patti florals, with a gota-trimmed sharara and a red and green dupatta.",
+  "price": 245,
+  "gallery": [
+   "fb_005",
+   "fb_006"
+  ]
  },
  {
   "slug": "crimson-sequin-long-kurta",
@@ -120,7 +124,7 @@
   "price": 185
  },
  {
-  "slug": "mint-and-lavender-ombr-set",
+  "slug": "mint-and-lavender-ombre-set",
   "src": "034",
   "collection": "semi",
   "name": "Mint & lavender ombré set",
@@ -142,14 +146,6 @@
   "name": "Taupe embroidered set",
   "description": "Taupe shirt and trousers with a fine net dupatta.",
   "price": 170
- },
- {
-  "slug": "lime-chikan-kurta",
-  "src": "012",
-  "collection": "semi",
-  "name": "Lime chikan kurta",
-  "description": "Lime kurta with white chikankari and a blush organza dupatta.",
-  "price": 165
  },
  {
   "slug": "rose-silk-set",
@@ -209,7 +205,7 @@
  },
  {
   "slug": "lemon-net-shirt",
-  "src": "016",
+  "src": "fb_024",
   "collection": "semi",
   "name": "Lemon net shirt",
   "description": "Yellow net shirt with a cream dupatta.",
@@ -288,14 +284,6 @@
   "price": 105
  },
  {
-  "slug": "chartreuse-lawn-set",
-  "src": "088",
-  "collection": "everyday",
-  "name": "Chartreuse lawn set",
-  "description": "Chartreuse printed lawn with an aqua dupatta.",
-  "price": 105
- },
- {
   "slug": "black-floral-long-shirt",
   "src": "087",
   "collection": "everyday",
@@ -312,19 +300,73 @@
   "price": 95
  },
  {
-  "slug": "navy-and-rust-print-co-ord",
-  "src": "077",
-  "collection": "everyday",
-  "name": "Navy & rust print co-ord",
-  "description": "Printed navy and rust shirt with matching trousers.",
-  "price": 95
- },
- {
   "slug": "coral-landscape-kurta",
   "src": "076",
   "collection": "everyday",
   "name": "Coral landscape kurta",
   "description": "Coral kurta with a painted landscape print.",
   "price": 89
+ },
+ {
+  "slug": "teal-silk-button-down-set",
+  "src": "fb_008",
+  "collection": "semi",
+  "name": "Teal silk button-down set",
+  "description": "Teal raw-silk shirt with jewelled lotus buttons, straight trousers and a matching dupatta.",
+  "price": 165,
+  "gallery": [
+   "fb_009"
+  ]
+ },
+ {
+  "slug": "cream-chikan-tulip-set",
+  "src": "fb_011",
+  "collection": "semi",
+  "name": "Cream chikan tulip set",
+  "description": "Cream shirt with tonal chikankari and a tulip shalwar with buttoned cuffs.",
+  "price": 155
+ },
+ {
+  "slug": "fuchsia-and-olive-palazzo-set",
+  "src": "fb_013",
+  "collection": "semi",
+  "name": "Fuchsia & olive palazzo set",
+  "description": "Full-length fuchsia shirt with olive sleeves and a contrast palazzo, finished with a striped dupatta.",
+  "price": 150,
+  "gallery": [
+   "fb_014"
+  ]
+ },
+ {
+  "slug": "ivory-pearl-yoke-set",
+  "src": "fb_043",
+  "collection": "semi",
+  "name": "Ivory pearl-yoke set",
+  "description": "White long shirt with a pearl and stone yoke, straight trousers and a blush dupatta.",
+  "price": 170
+ },
+ {
+  "slug": "rust-print-three-piece",
+  "src": "fb_042",
+  "collection": "everyday",
+  "name": "Rust print three-piece",
+  "description": "Multicolour printed shirt with an embroidered neckline, trousers and a printed dupatta.",
+  "price": 110
+ },
+ {
+  "slug": "sand-embroidered-shalwar-set",
+  "src": "fb_026",
+  "collection": "everyday",
+  "name": "Sand embroidered shalwar set",
+  "description": "Sand shirt with an embroidered neckline and a matching shalwar.",
+  "price": 99
+ },
+ {
+  "slug": "rose-print-long-kurta",
+  "src": "fb_025",
+  "collection": "everyday",
+  "name": "Rose print long kurta",
+  "description": "Long printed kurta in rose and charcoal, with ivory trousers.",
+  "price": 105
  }
 ]

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from './Card.astro';
+import products from '../data/products.json';
+import { COLLECTIONS, url } from '../data/site';
+
+interface Props { active: string }
+const { active } = Astro.props;
+const coll = COLLECTIONS.find((c) => c.id === active);
+const list = coll ? products.filter((p) => p.collection === coll.id) : products;
+const title = coll ? coll.label : 'All pieces';
+const blurb = coll ? coll.blurb : 'Every piece on our rail, from bridal brocade to everyday prints.';
+---
+<Base title={`${title} · NG Couture`} description={blurb}>
+  <header class="wrap page-head">
+    <p class="eyebrow">The collection</p>
+    <h1>{title}</h1>
+    <p>{blurb}</p>
+  </header>
+  <div class="wrap">
+    <nav class="tabs" aria-label="Collections">
+      <a href={url('collections/')} aria-current={!coll ? 'page' : undefined}>All</a>
+      {COLLECTIONS.map((c) => <a href={url(`collections/${c.id}/`)} aria-current={c.id === active ? 'page' : undefined}>{c.label}</a>)}
+    </nav>
+    <p class="count">{list.length} pieces</p>
+    <div class="grid" style="padding-bottom: clamp(80px, 10vw, 140px)">
+      {list.map((p, i) => <Card p={p} eager={i < 4} />)}
+    </div>
+  </div>
+</Base>

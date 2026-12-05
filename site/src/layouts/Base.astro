@@ -2,13 +2,13 @@
 import '../styles/global.css';
 import { SITE, url, waLink } from '../data/site';
 
-interface Props { title?: string; description?: string; ogImage?: string }
+interface Props { title?: string; description?: string; ogImage?: string; overHero?: boolean }
 const {
-  title = `${SITE.name} — ${SITE.tagline}`,
-  description = 'Exclusive and multi-designer Pakistani suits in Houston: formal, semi-formal and everyday wear for women. Message us to order or visit our next exhibition.',
-  ogImage = url('img/hero-1400.webp'),
+  title = `${SITE.name} | Pakistani designer wear in Houston`,
+  description = 'Exclusive and multi-designer Pakistani suits in Houston: formal, semi-formal and everyday wear for women, plus made-to-order. Message us on WhatsApp to order.',
+  ogImage = url('img/og.jpg'),
+  overHero = false,
 } = Astro.props;
-const path = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="en">
@@ -28,48 +28,88 @@ const path = Astro.url.pathname;
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
 </head>
-<body>
-  {SITE.preview && (
-    <div class="ribbon">Preview for NG Couture · prices shown are samples</div>
-  )}
-  <header class="nav">
-    <a class="nav-logo" href={url()} aria-label="NG Couture home">
-      <img src={url('img/logo.png')} alt="" width="576" height="829" />
-      <span>NG Couture</span>
-    </a>
-    <nav aria-label="Main">
-      <a href={url('#collections')}>Collections</a>
+<body class={overHero ? 'has-hero' : ''}>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announce">
+    <span>Made to order in your size</span>
+    <span class="dot" aria-hidden="true">·</span>
+    <a href={waLink('Hi NG Couture!')} target="_blank" rel="noopener">WhatsApp {SITE.phoneDisplay}</a>
+  </div>
+  <header class="nav" id="nav">
+    <details class="menu">
+      <summary aria-label="Menu"><span></span><span></span></summary>
+      <nav aria-label="Mobile">
+        <a href={url('collections/')}>All pieces</a>
+        <a href={url('collections/formal/')}>Formal & wedding</a>
+        <a href={url('collections/semi/')}>Semi-formal</a>
+        <a href={url('collections/everyday/')}>Everyday</a>
+        <a href={url('#made-to-order')}>Made to order</a>
+        <a href={url('#exhibitions')}>Exhibitions</a>
+        <a href={url('#visit')}>Contact</a>
+      </nav>
+    </details>
+    <nav class="nav-left" aria-label="Main">
+      <a href={url('collections/')}>Collections</a>
       <a href={url('#made-to-order')}>Made to order</a>
       <a href={url('#exhibitions')}>Exhibitions</a>
-      <a href={url('#visit')}>Contact</a>
     </nav>
-    <a class="btn btn-small" href={waLink('Hi NG Couture! I have a question.')} target="_blank" rel="noopener">WhatsApp us</a>
+    <a class="brand" href={url()} aria-label="NG Couture home">
+      <img src={url('img/logo.png')} alt="" width="535" height="770" />
+      <span>NG Couture</span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" href={url('#visit')}>Contact</a>
+      <a class="btn btn-small" href={waLink('Hi NG Couture! I have a question.')} target="_blank" rel="noopener">WhatsApp</a>
+    </div>
   </header>
 
-  <main><slot /></main>
+  <main id="main"><slot /></main>
 
   <footer class="foot">
-    <div class="foot-brand">
-      <img src={url('img/logo.png')} alt="" width="576" height="829" />
-      <p>Exclusive and multi-designer Pakistani suits for women, at prices that make sense. Based in {SITE.city}.</p>
-    </div>
-    <div class="foot-cols">
-      <div>
-        <h3>Shop</h3>
-        <a href={url('#collections')}>Formal & wedding</a>
-        <a href={url('#collections')}>Semi-formal</a>
-        <a href={url('#collections')}>Everyday</a>
-        <a href={url('#made-to-order')}>Made to order</a>
+    <div class="foot-top">
+      <a class="foot-brand" href={url()}>
+        <img src={url('img/logo.png')} alt="" width="535" height="770" />
+        <span>NG Couture</span>
+      </a>
+      <div class="foot-cols">
+        <div>
+          <h3>Shop</h3>
+          <a href={url('collections/formal/')}>Formal & wedding</a>
+          <a href={url('collections/semi/')}>Semi-formal</a>
+          <a href={url('collections/everyday/')}>Everyday</a>
+          <a href={url('#made-to-order')}>Made to order</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href={waLink('Hi NG Couture!')} target="_blank" rel="noopener">WhatsApp</a>
+          <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
+          <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
+          <a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <div>
+          <h3>Visit</h3>
+          <p>{SITE.city}</p>
+          <p>By appointment and at our exhibitions</p>
+        </div>
       </div>
-      <div>
-        <h3>Talk to us</h3>
-        <a href={waLink('Hi NG Couture!')} target="_blank" rel="noopener">WhatsApp</a>
-        <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
-        <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
-        <a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a>
-      </div>
     </div>
-    <p class="foot-legal">© {new Date().getFullYear()} NG Couture · {SITE.city}</p>
+    <div class="foot-legal">
+      <span>© {new Date().getFullYear()} NG Couture</span>
+      {SITE.preview && <span>Preview · prices are placeholders</span>}
+    </div>
   </footer>
+
+  <script>
+    // Header turns solid once you scroll past the top of the page.
+    const nav = document.getElementById('nav')!;
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    // Reveal-on-scroll for anything marked data-reveal.
+    const els = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => io.observe(el));
+    } else { els.forEach((el) => el.classList.add('in')); }
+  </script>
 </body>
 </html>

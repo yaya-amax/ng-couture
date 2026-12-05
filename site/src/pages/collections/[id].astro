@@ -1,0 +1,9 @@
+---
+import Collection from '../../components/Collection.astro';
+import { COLLECTIONS } from '../../data/site';
+export function getStaticPaths() {
+  return COLLECTIONS.map((c) => ({ params: { id: c.id } }));
+}
+const { id } = Astro.params;
+---
+<Collection active={id!} />

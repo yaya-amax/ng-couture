@@ -1,40 +1,60 @@
 ---
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
 import products from '../data/products.json';
 import { COLLECTIONS, EXHIBITIONS, REVIEWS, SITE, img, url, waLink } from '../data/site';
 
+const bySlug = (s: string) => products.find((p) => p.slug === s)!;
 // What hangs on the rail: a mix across collections, strongest pieces first.
-const RAIL = ['emerald-brocade-lehenga', 'garnet-and-gold-brocade-coat', 'mint-sharara-set', 'orchid-ombre-sharara-set',
-  'plum-print-long-jacket-set', 'ivory-jamawar-open-coat', 'olive-gharara-set', 'indigo-printed-three-piece',
-  'lilac-pearl-maxi', 'seafoam-embroidered-set'];
-const rail = RAIL.map((s) => products.find((p) => p.slug === s)).filter(Boolean) as typeof products;
-const hero = products.find((p) => p.slug === 'champagne-tilla-lehenga')!;
+const RAIL = ['orchid-ombre-sharara-set', 'garnet-and-gold-brocade-coat', 'mint-sharara-set', 'indigo-printed-three-piece',
+  'lilac-pearl-maxi', 'olive-gharara-set', 'midnight-threadwork-maxi', 'pistachio-floral-co-ord', 'gold-leaf-brocade-coat', 'seafoam-embroidered-set'];
+const rail = RAIL.map(bySlug);
+const TILE: Record<string, string> = { formal: 'emerald-brocade-lehenga', semi: 'mint-and-lavender-ombre-set', everyday: 'plum-print-long-jacket-set' };
+const mto = bySlug('marigold-gota-sharara-set');
 ---
-<Base>
-  <section class="hero">
+<Base overHero>
+  <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">Designer boutique · Houston</p>
-      <h1>Pakistani designer wear, <em>chosen</em> for you.</h1>
-      <p class="lede">Exclusive and multi-designer suits for weddings, Eid, dawats and every day, at prices that make sense. See something you love? Message us and we'll take it from there.</p>
+      <p class="eyebrow">Pakistani designer wear · Houston</p>
+      <h1 id="hero-title">Dressed for <em>every</em> occasion</h1>
+      <p>Exclusive and multi-designer suits for weddings, Eid and every day, chosen piece by piece.</p>
       <div class="hero-actions">
-        <a class="btn" href="#collections">Browse the collection</a>
-        <a class="btn btn-ghost" href={waLink('Hi NG Couture! I would like to see your latest collection.')} target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn" href={url('collections/')}>Discover the collection</a>
+        <a class="btn btn-ghost" href={waLink('Hi NG Couture! I would like to see your latest collection.')} target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
-    <div class="hero-media">
-      <img src={url('img/hero-1400.webp')} srcset={`${url('img/hero-800.webp')} 800w, ${url('img/hero-1400.webp')} 1400w`}
-        sizes="(max-width: 860px) 100vw, 50vw" alt="Champagne lehenga with gold tilla embroidery and a scalloped net dupatta"
-        width="1400" height="1750" fetchpriority="high" />
-      <a class="hero-tag" href={url(`piece/${hero.slug}/`)}>
-        <strong>{hero.name}</strong>
-        <span>${hero.price}</span> · View piece
-      </a>
+    <picture>
+      <source media="(max-width: 760px)" srcset={url('img/hero-tall.webp')} />
+      <img src={url('img/hero-wide.webp')} alt="Four NG Couture outfits: an olive gharara set, champagne tilla lehenga, emerald brocade lehenga and mint sharara set"
+        width="1500" height="1200" fetchpriority="high" />
+    </picture>
+  </section>
+
+  <section class="section" aria-labelledby="coll-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Shop by occasion</p>
+          <h2 id="coll-title">The collections</h2>
+        </div>
+        <a class="link-arrow" href={url('collections/')}>View all {products.length} pieces</a>
+      </div>
+      <div class="tiles">
+        {COLLECTIONS.map((c, i) => (
+          <a class="tile" href={url(`collections/${c.id}/`)} data-reveal data-reveal-delay={String(i)}>
+            <img src={img(TILE[c.id], 900)} srcset={`${img(TILE[c.id], 480)} 480w, ${img(TILE[c.id], 900)} 900w`}
+              sizes="(max-width: 760px) 100vw, 33vw" alt="" width="900" height="1200" loading="lazy" />
+            <div class="tile-label">
+              <h3>{c.label}</h3>
+              <span class="link-arrow">Discover</span>
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="rail-section" aria-labelledby="rail-title">
-    <div class="wrap rail-head">
+    <div class="wrap section-head" data-reveal>
       <div>
         <p class="eyebrow">New in</p>
         <h2 id="rail-title">On the rail this week</h2>
@@ -44,7 +64,7 @@ const hero = products.find((p) => p.slug === 'champagne-tilla-lehenga')!;
         <button type="button" data-rail="1" aria-label="Scroll forward">→</button>
       </div>
     </div>
-    <div class="rail">
+    <div class="rail" data-reveal>
       <div class="rail-track" id="rail-track">
         {rail.map((p) => (
           <a class="hang" href={url(`piece/${p.slug}/`)}>
@@ -53,11 +73,11 @@ const hero = products.find((p) => p.slug === 'champagne-tilla-lehenga')!;
               <path d="M46 30 L8 58 Q4 62 10 62 H82 Q88 62 84 58 Z" fill="#2a2528" />
             </svg>
             <figure>
-              <img src={img(p.slug, 480)} srcset={`${img(p.slug, 480)} 480w, ${img(p.slug, 900)} 900w`} sizes="290px"
+              <img src={img(p.slug, 480)} srcset={`${img(p.slug, 480)} 480w, ${img(p.slug, 900)} 900w`} sizes="300px"
                 alt={p.name} width="480" height="640" loading="lazy" decoding="async" />
               <figcaption>
-                <div class="name">{p.name}</div>
-                <div class="price">${p.price}</div>
+                <span class="name">{p.name}</span>
+                <span class="price">${p.price}</span>
               </figcaption>
             </figure>
           </a>
@@ -66,51 +86,34 @@ const hero = products.find((p) => p.slug === 'champagne-tilla-lehenga')!;
     </div>
   </section>
 
-  <section class="section" id="collections" aria-labelledby="coll-title" style="padding-top: 40px">
-    <div class="wrap">
-      <div class="coll-head">
-        <div>
-          <p class="eyebrow">The collection · {products.length} pieces</p>
-          <h2 id="coll-title">Find your piece</h2>
-          <p class="coll-blurb" id="coll-blurb">Every piece we carry, from bridal brocade to everyday prints.</p>
-        </div>
-        <div class="tabs" role="group" aria-label="Filter by collection">
-          <button type="button" aria-pressed="true" data-filter="all" data-blurb="Every piece we carry, from bridal brocade to everyday prints.">All</button>
-          {COLLECTIONS.map((c) => <button type="button" aria-pressed="false" data-filter={c.id} data-blurb={c.blurb}>{c.label}</button>)}
-        </div>
-      </div>
-      <div class="grid" id="grid">
-        {products.map((p, i) => <Card p={p} eager={i < 4} />)}
-      </div>
-    </div>
-  </section>
-
   <section class="section mto" id="made-to-order" aria-labelledby="mto-title">
     <div class="wrap">
-      <img src={url('img/made-to-order-800.webp')} srcset={`${url('img/made-to-order-800.webp')} 800w, ${url('img/made-to-order-1400.webp')} 1400w`}
-        sizes="(max-width: 860px) 100vw, 50vw" alt="Ivory open coat with a wide gold jamawar border" width="800" height="1000" loading="lazy" />
-      <div>
+      <div class="ph" data-reveal>
+        <img src={img(mto.slug, 900)} srcset={`${img(mto.slug, 480)} 480w, ${img(mto.slug, 900)} 900w`}
+          sizes="(max-width: 860px) 100vw, 50vw" alt={mto.name} width="900" height="1200" loading="lazy" />
+      </div>
+      <div data-reveal data-reveal-delay="1">
         <p class="eyebrow">Made to order</p>
-        <h2 id="mto-title">Sold out in your size? We can have it made again.</h2>
-        <p>Many of our pieces can be ordered again in your measurements, and we help with outfits for weddings, nikkahs and family events.</p>
-        <ol>
-          <li><b>1</b><span>Send us a screenshot of the piece, or describe what you have in mind.</span></li>
-          <li><b>2</b><span>We confirm the price, your measurements and when it will be ready.</span></li>
-          <li><b>3</b><span>Pick it up in Houston or at our next exhibition.</span></li>
+        <h2 id="mto-title">Sold out in your size? We'll have it made again.</h2>
+        <p>Many of our pieces can be ordered again in your measurements, for weddings, nikkahs and family events.</p>
+        <ol class="steps">
+          <li><b>1</b><span>Send us a screenshot of the piece you love.</span></li>
+          <li><b>2</b><span>We confirm the price, your measurements and the date.</span></li>
+          <li><b>3</b><span>Collect it in Houston or at our next exhibition.</span></li>
         </ol>
-        <a class="btn btn-ghost" href={waLink('Hi NG Couture! I would like to order a piece made to my size.')} target="_blank" rel="noopener">Start a made-to-order request</a>
+        <a class="btn" href={waLink('Hi NG Couture! I would like to book a made-to-order appointment.')} target="_blank" rel="noopener">Book on WhatsApp</a>
       </div>
     </div>
   </section>
 
   <section class="section" id="exhibitions" aria-labelledby="ex-title">
     <div class="wrap ex-grid">
-      <div>
+      <div data-reveal>
         <p class="eyebrow">Exhibitions</p>
-        <h2 id="ex-title">Come see the collection in person</h2>
-        <p>We bring the full rail to exhibitions across Houston and Sugar Land, so you can feel the fabric and try things on.</p>
+        <h2 id="ex-title">See the collection in person</h2>
+        <p class="lede">We bring the full rail to exhibitions across Houston and Sugar Land, so you can feel the fabric and try pieces on.</p>
       </div>
-      <div>
+      <div data-reveal data-reveal-delay="1">
         <ul class="ex-list">
           {EXHIBITIONS.map((e) => (
             <li>
@@ -122,27 +125,30 @@ const hero = products.find((p) => p.slug === 'champagne-tilla-lehenga')!;
             </li>
           ))}
         </ul>
-        <p class="ex-next">Our next exhibition will be announced on <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>. Want a reminder? <a href={waLink('Hi NG Couture! Please let me know about your next exhibition.')} target="_blank" rel="noopener">Message us</a> and we'll send you the date.</p>
+        <p class="ex-next">The next date goes up on <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> first, or <a href={waLink('Hi NG Couture! Please let me know about your next exhibition.')} target="_blank" rel="noopener">ask us on WhatsApp</a> for a reminder.</p>
       </div>
     </div>
   </section>
 
   <section class="section reviews" aria-label="What customers say">
     <div class="wrap">
-      {REVIEWS.map((r) => (
-        <blockquote>
-          <p>“{r.quote}”</p>
-          <cite>{r.name} · on Facebook</cite>
-        </blockquote>
-      ))}
+      <p class="eyebrow" data-reveal>From our customers</p>
+      <div class="stack">
+        {REVIEWS.map((r, i) => (
+          <blockquote data-reveal data-reveal-delay={String(i)}>
+            <p>“{r.quote}”</p>
+            <cite>{r.name} · Facebook</cite>
+          </blockquote>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="section visit" id="visit" aria-labelledby="visit-title">
-    <div class="wrap">
+    <div class="wrap" data-reveal>
       <p class="eyebrow">Order & visits</p>
-      <h2 id="visit-title">Tell us what you're looking for.</h2>
-      <p>Message us with a piece you like, your size or the occasion, and we'll reply with photos, details and availability. Visits in {SITE.city} by appointment.</p>
+      <h2 id="visit-title">Tell us what you're looking for</h2>
+      <p>Send us a piece you like, your size or the occasion. We'll reply with photos, details and availability.</p>
       <div class="hero-actions">
         <a class="btn" href={waLink('Hi NG Couture!')} target="_blank" rel="noopener">Message on WhatsApp</a>
         <a class="btn btn-ghost" href={SITE.instagramDm} target="_blank" rel="noopener">Message on Instagram</a>
@@ -155,15 +161,5 @@ const hero = products.find((p) => p.slug === 'champagne-tilla-lehenga')!;
     const track = document.getElementById('rail-track')!;
     document.querySelectorAll<HTMLButtonElement>('[data-rail]').forEach((b) =>
       b.addEventListener('click', () => track.scrollBy({ left: Number(b.dataset.rail) * track.clientWidth * 0.8, behavior: 'smooth' })));
-
-    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    const cards = document.querySelectorAll<HTMLElement>('#grid .card');
-    const blurb = document.getElementById('coll-blurb')!;
-    tabs.forEach((t) => t.addEventListener('click', () => {
-      tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
-      const f = t.dataset.filter;
-      cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.collection !== f; });
-      blurb.textContent = t.dataset.blurb ?? '';
-    }));
   </script>
 </Base>

@@ -9,17 +9,22 @@ export function getStaticPaths() {
 }
 const { p } = Astro.props as { p: (typeof products)[number] };
 const coll = COLLECTIONS.find((c) => c.id === p.collection)!;
+const shots = [p.slug, ...((p as any).gallery ?? []).map((_: string, k: number) => `${p.slug}-g${k + 1}`)];
 const more = products.filter((x) => x.collection === p.collection && x.slug !== p.slug).slice(0, 4);
 const ask = `Hi NG Couture! I'm interested in the ${p.name} ($${p.price}). Is it available in my size?`;
 ---
 <Base title={`${p.name} · ${SITE.name}`} description={`${p.description} ${coll.label} from NG Couture, Houston.`} ogImage={img(p.slug, 900)}>
   <div class="wrap piece">
-    <div class="piece-media">
-      <img src={img(p.slug, 900)} srcset={`${img(p.slug, 480)} 480w, ${img(p.slug, 900)} 900w`} sizes="(max-width: 860px) 100vw, 55vw"
-        alt={p.name} width="900" height="1200" fetchpriority="high" />
+    <div class="piece-gallery">
+      {shots.map((s, i) => (
+        <div class="piece-media">
+          <img src={img(s, 900)} srcset={`${img(s, 480)} 480w, ${img(s, 900)} 900w`} sizes="(max-width: 860px) 100vw, 55vw"
+            alt={i === 0 ? p.name : `${p.name}, view ${i + 1}`} width="900" height="1200" loading={i === 0 ? 'eager' : 'lazy'} />
+        </div>
+      ))}
     </div>
     <div class="piece-info">
-      <p class="crumbs"><a href={url('#collections')}>Collection</a> / {coll.label}</p>
+      <p class="crumbs"><a href={url("collections/")}>Collection</a> / <a href={url(`collections/${coll.id}/`)}>{coll.label}</a></p>
       <h1>{p.name}</h1>
       <p class="price">${p.price}</p>
       <p class="desc">{p.description}</p>
