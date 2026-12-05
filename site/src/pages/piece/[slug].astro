@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import products from '../../data/products.json';
+import { COLLECTIONS, SITE, img, url, waLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: (typeof products)[number] };
+const coll = COLLECTIONS.find((c) => c.id === p.collection)!;
+const more = products.filter((x) => x.collection === p.collection && x.slug !== p.slug).slice(0, 4);
+const ask = `Hi NG Couture! I'm interested in the ${p.name} ($${p.price}). Is it available in my size?`;
+---
+<Base title={`${p.name} · ${SITE.name}`} description={`${p.description} ${coll.label} from NG Couture, Houston.`} ogImage={img(p.slug, 900)}>
+  <div class="wrap piece">
+    <div class="piece-media">
+      <img src={img(p.slug, 900)} srcset={`${img(p.slug, 480)} 480w, ${img(p.slug, 900)} 900w`} sizes="(max-width: 860px) 100vw, 55vw"
+        alt={p.name} width="900" height="1200" fetchpriority="high" />
+    </div>
+    <div class="piece-info">
+      <p class="crumbs"><a href={url('#collections')}>Collection</a> / {coll.label}</p>
+      <h1>{p.name}</h1>
+      <p class="price">${p.price}</p>
+      <p class="desc">{p.description}</p>
+      <div class="actions">
+        <a class="btn" href={waLink(ask)} target="_blank" rel="noopener">Ask about this piece on WhatsApp</a>
+        <a class="btn btn-ghost" href={SITE.instagramDm} target="_blank" rel="noopener">Message on Instagram</a>
+      </div>
+      <dl>
+        <div><dt>Collection</dt><dd>{coll.label}</dd></div>
+        <div><dt>Sizes</dt><dd>Ask us. Many pieces can be made to your measurements.</dd></div>
+        <div><dt>Pickup</dt><dd>{SITE.city}, by appointment or at our next exhibition</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  {more.length > 0 && (
+    <section class="wrap more" style="padding-bottom: 96px" aria-labelledby="more-title">
+      <h2 id="more-title">More {coll.label.toLowerCase()}</h2>
+      <div class="grid">{more.map((m) => <Card p={m} />)}</div>
+    </section>
+  )}
+</Base>

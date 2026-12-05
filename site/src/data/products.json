@@ -1,0 +1,330 @@
+[
+ {
+  "slug": "champagne-tilla-lehenga",
+  "src": "029",
+  "collection": "formal",
+  "name": "Champagne tilla lehenga",
+  "description": "Gold tilla embroidery on a full lehenga, with a scalloped net dupatta.",
+  "price": 345
+ },
+ {
+  "slug": "emerald-brocade-lehenga",
+  "src": "036",
+  "collection": "formal",
+  "name": "Emerald brocade lehenga",
+  "description": "Floral brocade skirt paired with a rose jacquard crop blouse and green dupatta.",
+  "price": 285
+ },
+ {
+  "slug": "ivory-jamawar-open-coat",
+  "src": "049",
+  "collection": "formal",
+  "name": "Ivory jamawar open coat",
+  "description": "Long ivory coat with a wide gold jamawar border, worn over a plain slip.",
+  "price": 265
+ },
+ {
+  "slug": "garnet-and-gold-brocade-coat",
+  "src": "030",
+  "collection": "formal",
+  "name": "Garnet & gold brocade coat",
+  "description": "Button-front gold brocade coat with a deep garnet dupatta.",
+  "price": 295
+ },
+ {
+  "slug": "gold-leaf-brocade-coat",
+  "src": "032",
+  "collection": "formal",
+  "name": "Gold leaf brocade coat",
+  "description": "Full-length brocade with a leaf motif and covered buttons.",
+  "price": 275
+ },
+ {
+  "slug": "orchid-ombr-sharara-set",
+  "src": "045",
+  "collection": "formal",
+  "name": "Orchid ombré sharara set",
+  "description": "Pearl and thread work on blush, fading to violet at the hem.",
+  "price": 255
+ },
+ {
+  "slug": "lilac-pearl-maxi",
+  "src": "048",
+  "collection": "formal",
+  "name": "Lilac pearl maxi",
+  "description": "Flowing lilac maxi with a pearl-edged neckline and dupatta.",
+  "price": 240
+ },
+ {
+  "slug": "marigold-gota-kurta",
+  "src": "004",
+  "collection": "formal",
+  "name": "Marigold gota kurta",
+  "description": "Saffron kurta covered in gota-patti florals.",
+  "price": 245
+ },
+ {
+  "slug": "crimson-sequin-long-kurta",
+  "src": "041",
+  "collection": "formal",
+  "name": "Crimson sequin long kurta",
+  "description": "Sequinned crimson kurta with a matching dupatta.",
+  "price": 235
+ },
+ {
+  "slug": "midnight-threadwork-maxi",
+  "src": "043",
+  "collection": "formal",
+  "name": "Midnight threadwork maxi",
+  "description": "Navy maxi with silver-blue floral threadwork.",
+  "price": 235
+ },
+ {
+  "slug": "navy-zardozi-kurta",
+  "src": "028",
+  "collection": "formal",
+  "name": "Navy zardozi kurta",
+  "description": "Straight navy kurta with antique-gold zardozi panels.",
+  "price": 225
+ },
+ {
+  "slug": "smoke-grey-embroidered-maxi",
+  "src": "042",
+  "collection": "formal",
+  "name": "Smoke grey embroidered maxi",
+  "description": "Soft grey with tonal embroidery and a sheer dupatta.",
+  "price": 225
+ },
+ {
+  "slug": "blush-mirror-work-set",
+  "src": "044",
+  "collection": "formal",
+  "name": "Blush mirror-work set",
+  "description": "Pale pink shirt with mirror and thread detailing.",
+  "price": 215
+ },
+ {
+  "slug": "peach-shimmer-long-shirt",
+  "src": "046",
+  "collection": "formal",
+  "name": "Peach shimmer long shirt",
+  "description": "Long peach shirt with a fine shimmer and lace hem.",
+  "price": 210
+ },
+ {
+  "slug": "mint-sharara-set",
+  "src": "081",
+  "collection": "semi",
+  "name": "Mint sharara set",
+  "description": "Mint silk shirt over a printed sharara, with a gold-edged dupatta.",
+  "price": 185
+ },
+ {
+  "slug": "mint-and-lavender-ombr-set",
+  "src": "034",
+  "collection": "semi",
+  "name": "Mint & lavender ombré set",
+  "description": "Embroidered mint shirt with an ombré dupatta and trousers.",
+  "price": 175
+ },
+ {
+  "slug": "olive-gharara-set",
+  "src": "066",
+  "collection": "semi",
+  "name": "Olive gharara set",
+  "description": "Olive embroidered shirt with a flared gharara.",
+  "price": 175
+ },
+ {
+  "slug": "taupe-embroidered-set",
+  "src": "053",
+  "collection": "semi",
+  "name": "Taupe embroidered set",
+  "description": "Taupe shirt and trousers with a fine net dupatta.",
+  "price": 170
+ },
+ {
+  "slug": "lime-chikan-kurta",
+  "src": "012",
+  "collection": "semi",
+  "name": "Lime chikan kurta",
+  "description": "Lime kurta with white chikankari and a blush organza dupatta.",
+  "price": 165
+ },
+ {
+  "slug": "rose-silk-set",
+  "src": "062",
+  "collection": "semi",
+  "name": "Rose silk set",
+  "description": "Dusty rose silk with a contrast teal dupatta.",
+  "price": 165
+ },
+ {
+  "slug": "seafoam-embroidered-set",
+  "src": "065",
+  "collection": "semi",
+  "name": "Seafoam embroidered set",
+  "description": "Seafoam shirt with floral embroidery and straight trousers.",
+  "price": 160
+ },
+ {
+  "slug": "mulberry-embroidered-set",
+  "src": "035",
+  "collection": "semi",
+  "name": "Mulberry embroidered set",
+  "description": "Mulberry shirt with a patterned dupatta and shalwar.",
+  "price": 160
+ },
+ {
+  "slug": "wine-sequin-shalwar-set",
+  "src": "085",
+  "collection": "semi",
+  "name": "Wine sequin shalwar set",
+  "description": "Wine shirt with scattered sequins and a tulip shalwar.",
+  "price": 150
+ },
+ {
+  "slug": "silver-grey-threadwork-set",
+  "src": "023",
+  "collection": "semi",
+  "name": "Silver-grey threadwork set",
+  "description": "Pale grey with tonal threadwork and a matching shalwar.",
+  "price": 155
+ },
+ {
+  "slug": "sage-flared-maxi",
+  "src": "064",
+  "collection": "semi",
+  "name": "Sage flared maxi",
+  "description": "Sage green flared maxi with a light dupatta.",
+  "price": 150
+ },
+ {
+  "slug": "magenta-satin-set",
+  "src": "061",
+  "collection": "semi",
+  "name": "Magenta satin set",
+  "description": "Magenta satin shirt and shalwar.",
+  "price": 150
+ },
+ {
+  "slug": "lemon-net-shirt",
+  "src": "016",
+  "collection": "semi",
+  "name": "Lemon net shirt",
+  "description": "Yellow net shirt with a cream dupatta.",
+  "price": 145
+ },
+ {
+  "slug": "sand-silk-cotton-set",
+  "src": "037",
+  "collection": "semi",
+  "name": "Sand silk-cotton set",
+  "description": "Sand-coloured shirt with lace trim and wide trousers.",
+  "price": 140
+ },
+ {
+  "slug": "lilac-scallop-hem-kurta",
+  "src": "063",
+  "collection": "semi",
+  "name": "Lilac scallop-hem kurta",
+  "description": "Lilac kurta with a scalloped hem and trousers.",
+  "price": 135
+ },
+ {
+  "slug": "plum-print-long-jacket-set",
+  "src": "079",
+  "collection": "everyday",
+  "name": "Plum print long jacket set",
+  "description": "Printed plum long jacket over an ivory slip and trousers.",
+  "price": 125
+ },
+ {
+  "slug": "indigo-printed-three-piece",
+  "src": "067",
+  "collection": "everyday",
+  "name": "Indigo printed three-piece",
+  "description": "Indigo floral print with an embroidered neckline and printed dupatta.",
+  "price": 115
+ },
+ {
+  "slug": "ochre-paisley-set",
+  "src": "084",
+  "collection": "everyday",
+  "name": "Ochre paisley set",
+  "description": "Ochre printed shirt with a silk paisley dupatta.",
+  "price": 115
+ },
+ {
+  "slug": "teal-embroidered-kurta-set",
+  "src": "089",
+  "collection": "everyday",
+  "name": "Teal embroidered kurta set",
+  "description": "Teal kurta with an embroidered yoke and dupatta.",
+  "price": 115
+ },
+ {
+  "slug": "ivory-garden-print-set",
+  "src": "082",
+  "collection": "everyday",
+  "name": "Ivory garden print set",
+  "description": "Ivory floral shirt and matching trousers.",
+  "price": 110
+ },
+ {
+  "slug": "dove-grey-straight-set",
+  "src": "086",
+  "collection": "everyday",
+  "name": "Dove grey straight set",
+  "description": "Dove grey shirt with lilac embroidery and straight trousers.",
+  "price": 110
+ },
+ {
+  "slug": "mustard-printed-three-piece",
+  "src": "083",
+  "collection": "everyday",
+  "name": "Mustard printed three-piece",
+  "description": "Mustard floral print with a printed dupatta.",
+  "price": 105
+ },
+ {
+  "slug": "chartreuse-lawn-set",
+  "src": "088",
+  "collection": "everyday",
+  "name": "Chartreuse lawn set",
+  "description": "Chartreuse printed lawn with an aqua dupatta.",
+  "price": 105
+ },
+ {
+  "slug": "black-floral-long-shirt",
+  "src": "087",
+  "collection": "everyday",
+  "name": "Black floral long shirt",
+  "description": "Black long shirt with a dense floral print.",
+  "price": 99
+ },
+ {
+  "slug": "pistachio-floral-co-ord",
+  "src": "073",
+  "collection": "everyday",
+  "name": "Pistachio floral co-ord",
+  "description": "Pistachio shirt and trousers with floral embroidery.",
+  "price": 95
+ },
+ {
+  "slug": "navy-and-rust-print-co-ord",
+  "src": "077",
+  "collection": "everyday",
+  "name": "Navy & rust print co-ord",
+  "description": "Printed navy and rust shirt with matching trousers.",
+  "price": 95
+ },
+ {
+  "slug": "coral-landscape-kurta",
+  "src": "076",
+  "collection": "everyday",
+  "name": "Coral landscape kurta",
+  "description": "Coral kurta with a painted landscape print.",
+  "price": 89
+ }
+]

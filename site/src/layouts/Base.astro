@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { SITE, url, waLink } from '../data/site';
+
+interface Props { title?: string; description?: string; ogImage?: string }
+const {
+  title = `${SITE.name} — ${SITE.tagline}`,
+  description = 'Exclusive and multi-designer Pakistani suits in Houston: formal, semi-formal and everyday wear for women. Message us to order or visit our next exhibition.',
+  ogImage = url('img/hero-1400.webp'),
+} = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {SITE.preview && <meta name="robots" content="noindex, nofollow" />}
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#141215" />
+  <link rel="icon" type="image/png" href={url('img/logo.png')} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  {SITE.preview && (
+    <div class="ribbon">Preview for NG Couture · prices shown are samples</div>
+  )}
+  <header class="nav">
+    <a class="nav-logo" href={url()} aria-label="NG Couture home">
+      <img src={url('img/logo.png')} alt="" width="576" height="829" />
+      <span>NG Couture</span>
+    </a>
+    <nav aria-label="Main">
+      <a href={url('#collections')}>Collections</a>
+      <a href={url('#made-to-order')}>Made to order</a>
+      <a href={url('#exhibitions')}>Exhibitions</a>
+      <a href={url('#visit')}>Contact</a>
+    </nav>
+    <a class="btn btn-small" href={waLink('Hi NG Couture! I have a question.')} target="_blank" rel="noopener">WhatsApp us</a>
+  </header>
+
+  <main><slot /></main>
+
+  <footer class="foot">
+    <div class="foot-brand">
+      <img src={url('img/logo.png')} alt="" width="576" height="829" />
+      <p>Exclusive and multi-designer Pakistani suits for women, at prices that make sense. Based in {SITE.city}.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h3>Shop</h3>
+        <a href={url('#collections')}>Formal & wedding</a>
+        <a href={url('#collections')}>Semi-formal</a>
+        <a href={url('#collections')}>Everyday</a>
+        <a href={url('#made-to-order')}>Made to order</a>
+      </div>
+      <div>
+        <h3>Talk to us</h3>
+        <a href={waLink('Hi NG Couture!')} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
+        <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <p class="foot-legal">© {new Date().getFullYear()} NG Couture · {SITE.city}</p>
+  </footer>
+</body>
+</html>

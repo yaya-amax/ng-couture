@@ -1,0 +1,6 @@
+# Source photos pulled from the client's Instagram/Facebook — regenerate site/public/img with scripts/process_images.py
+raw/
+node_modules/
+site/dist/
+site/.astro/
+.DS_Store

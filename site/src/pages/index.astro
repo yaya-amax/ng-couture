@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import products from '../data/products.json';
+import { COLLECTIONS, EXHIBITIONS, REVIEWS, SITE, img, url, waLink } from '../data/site';
+
+// What hangs on the rail: a mix across collections, strongest pieces first.
+const RAIL = ['emerald-brocade-lehenga', 'garnet-and-gold-brocade-coat', 'mint-sharara-set', 'orchid-ombre-sharara-set',
+  'plum-print-long-jacket-set', 'ivory-jamawar-open-coat', 'olive-gharara-set', 'indigo-printed-three-piece',
+  'lilac-pearl-maxi', 'seafoam-embroidered-set'];
+const rail = RAIL.map((s) => products.find((p) => p.slug === s)).filter(Boolean) as typeof products;
+const hero = products.find((p) => p.slug === 'champagne-tilla-lehenga')!;
+---
+<Base>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Designer boutique · Houston</p>
+      <h1>Pakistani designer wear, <em>chosen</em> for you.</h1>
+      <p class="lede">Exclusive and multi-designer suits for weddings, Eid, dawats and every day, at prices that make sense. See something you love? Message us and we'll take it from there.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#collections">Browse the collection</a>
+        <a class="btn btn-ghost" href={waLink('Hi NG Couture! I would like to see your latest collection.')} target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src={url('img/hero-1400.webp')} srcset={`${url('img/hero-800.webp')} 800w, ${url('img/hero-1400.webp')} 1400w`}
+        sizes="(max-width: 860px) 100vw, 50vw" alt="Champagne lehenga with gold tilla embroidery and a scalloped net dupatta"
+        width="1400" height="1750" fetchpriority="high" />
+      <a class="hero-tag" href={url(`piece/${hero.slug}/`)}>
+        <strong>{hero.name}</strong>
+        <span>${hero.price}</span> · View piece
+      </a>
+    </div>
+  </section>
+
+  <section class="rail-section" aria-labelledby="rail-title">
+    <div class="wrap rail-head">
+      <div>
+        <p class="eyebrow">New in</p>
+        <h2 id="rail-title">On the rail this week</h2>
+      </div>
+      <div class="rail-controls">
+        <button type="button" data-rail="-1" aria-label="Scroll back">←</button>
+        <button type="button" data-rail="1" aria-label="Scroll forward">→</button>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="rail-track" id="rail-track">
+        {rail.map((p) => (
+          <a class="hang" href={url(`piece/${p.slug}/`)}>
+            <svg viewBox="0 0 92 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M46 30 V22 a7 7 0 1 0 -7 -7" />
+              <path d="M46 30 L8 58 Q4 62 10 62 H82 Q88 62 84 58 Z" fill="#2a2528" />
+            </svg>
+            <figure>
+              <img src={img(p.slug, 480)} srcset={`${img(p.slug, 480)} 480w, ${img(p.slug, 900)} 900w`} sizes="290px"
+                alt={p.name} width="480" height="640" loading="lazy" decoding="async" />
+              <figcaption>
+                <div class="name">{p.name}</div>
+                <div class="price">${p.price}</div>
+              </figcaption>
+            </figure>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="collections" aria-labelledby="coll-title" style="padding-top: 40px">
+    <div class="wrap">
+      <div class="coll-head">
+        <div>
+          <p class="eyebrow">The collection · {products.length} pieces</p>
+          <h2 id="coll-title">Find your piece</h2>
+          <p class="coll-blurb" id="coll-blurb">Every piece we carry, from bridal brocade to everyday prints.</p>
+        </div>
+        <div class="tabs" role="group" aria-label="Filter by collection">
+          <button type="button" aria-pressed="true" data-filter="all" data-blurb="Every piece we carry, from bridal brocade to everyday prints.">All</button>
+          {COLLECTIONS.map((c) => <button type="button" aria-pressed="false" data-filter={c.id} data-blurb={c.blurb}>{c.label}</button>)}
+        </div>
+      </div>
+      <div class="grid" id="grid">
+        {products.map((p, i) => <Card p={p} eager={i < 4} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section mto" id="made-to-order" aria-labelledby="mto-title">
+    <div class="wrap">
+      <img src={url('img/made-to-order-800.webp')} srcset={`${url('img/made-to-order-800.webp')} 800w, ${url('img/made-to-order-1400.webp')} 1400w`}
+        sizes="(max-width: 860px) 100vw, 50vw" alt="Ivory open coat with a wide gold jamawar border" width="800" height="1000" loading="lazy" />
+      <div>
+        <p class="eyebrow">Made to order</p>
+        <h2 id="mto-title">Sold out in your size? We can have it made again.</h2>
+        <p>Many of our pieces can be ordered again in your measurements, and we help with outfits for weddings, nikkahs and family events.</p>
+        <ol>
+          <li><b>1</b><span>Send us a screenshot of the piece, or describe what you have in mind.</span></li>
+          <li><b>2</b><span>We confirm the price, your measurements and when it will be ready.</span></li>
+          <li><b>3</b><span>Pick it up in Houston or at our next exhibition.</span></li>
+        </ol>
+        <a class="btn btn-ghost" href={waLink('Hi NG Couture! I would like to order a piece made to my size.')} target="_blank" rel="noopener">Start a made-to-order request</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exhibitions" aria-labelledby="ex-title">
+    <div class="wrap ex-grid">
+      <div>
+        <p class="eyebrow">Exhibitions</p>
+        <h2 id="ex-title">Come see the collection in person</h2>
+        <p>We bring the full rail to exhibitions across Houston and Sugar Land, so you can feel the fabric and try things on.</p>
+      </div>
+      <div>
+        <ul class="ex-list">
+          {EXHIBITIONS.map((e) => (
+            <li>
+              <div class="ex-date"><time datetime={e.date}>{e.label}</time></div>
+              <div>
+                <h3>{e.event}</h3>
+                <p>{e.venue} · {e.address}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="ex-next">Our next exhibition will be announced on <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>. Want a reminder? <a href={waLink('Hi NG Couture! Please let me know about your next exhibition.')} target="_blank" rel="noopener">Message us</a> and we'll send you the date.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reviews" aria-label="What customers say">
+    <div class="wrap">
+      {REVIEWS.map((r) => (
+        <blockquote>
+          <p>“{r.quote}”</p>
+          <cite>{r.name} · on Facebook</cite>
+        </blockquote>
+      ))}
+    </div>
+  </section>
+
+  <section class="section visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <p class="eyebrow">Order & visits</p>
+      <h2 id="visit-title">Tell us what you're looking for.</h2>
+      <p>Message us with a piece you like, your size or the occasion, and we'll reply with photos, details and availability. Visits in {SITE.city} by appointment.</p>
+      <div class="hero-actions">
+        <a class="btn" href={waLink('Hi NG Couture!')} target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn btn-ghost" href={SITE.instagramDm} target="_blank" rel="noopener">Message on Instagram</a>
+      </div>
+      <p class="small">Or call <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></p>
+    </div>
+  </section>
+
+  <script>
+    const track = document.getElementById('rail-track')!;
+    document.querySelectorAll<HTMLButtonElement>('[data-rail]').forEach((b) =>
+      b.addEventListener('click', () => track.scrollBy({ left: Number(b.dataset.rail) * track.clientWidth * 0.8, behavior: 'smooth' })));
+
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('#grid .card');
+    const blurb = document.getElementById('coll-blurb')!;
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+      const f = t.dataset.filter;
+      cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.collection !== f; });
+      blurb.textContent = t.dataset.blurb ?? '';
+    }));
+  </script>
+</Base>
